@@ -12,7 +12,7 @@ The panel watches Linux servers through a read-only agent and finds what needs a
 1. `list_orgs` once: which organizations this key sees and how many hosts each has.
 2. `summarize_findings`: counts per host × severity × kind. This is the fleet in one screen.
 3. `list_findings` only narrowed: `host`, `kind`, `severity: ["critical","high"]`. It is paged (50 by default) and compact: no raw detail. Follow `next_offset` or narrow further; never ask for everything across a fleet, the output does not fit.
-4. `get_finding {id}` for the raw scanner detail of one finding; `get_host` for everything about one server (services, containers, disks, health, its findings with ids). The long lists come only on request: `include: ["units","ports","top"]`.
+4. `get_finding {id}` for the raw scanner detail of one finding (CVE findings also carry `packages`: which package holds which CVE, with installed and fixed versions); `get_host` for everything about one server (services, containers, disks, health, its findings with ids). The long lists come only on request: `include: ["units","ports","top"]`.
 
 Severities: critical pages the owner immediately; high and medium go into the daily digest; info is noise filtered on purpose (for example fixes that exist only in a paid OS tier). Scan findings never page except actively exploited CVEs (`kev-*`); a security update seen today is `info` until unattended-upgrades had 24 h to apply it.
 
